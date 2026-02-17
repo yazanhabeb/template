@@ -7,13 +7,10 @@ import '../extensions/src/log_colors_extension.dart';
 class ApiVariables {
   ApiVariables._();
   static const scheme = 'https';
-  static const host = "thikra.heliumcloud.co";
+  static const host = "..co";
   // static const host = "qamar.softlix.net";
 
-  static Uri _mainUri({
-    required String path,
-    QueryParams? queryParameters,
-  }) {
+  static Uri _mainUri({required String path, QueryParams? queryParameters}) {
     final uri = Uri(
       scheme: scheme,
       host: host,
@@ -82,19 +79,13 @@ class ApiVariables {
 
   static Uri showBranch(int id) => _mainUri(path: "branches/$id");
 
-  static Uri getProducts(QueryParams params) => _mainUri(
-        path: "product",
-        queryParameters: params,
-      );
+  static Uri getProducts(QueryParams params) =>
+      _mainUri(path: "product", queryParameters: params);
 
-  static Uri showProduct(int id) => _mainUri(
-        path: "product/$id",
-      );
+  static Uri showProduct(int id) => _mainUri(path: "product/$id");
 
-  static getAppointment(QueryParams params) => _mainUri(
-        path: "booking",
-        queryParameters: params,
-      );
+  static getAppointment(QueryParams params) =>
+      _mainUri(path: "booking", queryParameters: params);
 
   static storeAppointment() => _mainUri(path: "booking");
 
@@ -104,29 +95,20 @@ class ApiVariables {
       _mainUri(path: "appointments/get-available-days/$id");
 
   static getAvailableShitsByProvider(int id, QueryParams params) => _mainUri(
-        path: "appointments/get-available-shifts/$id",
-        queryParameters: params,
-      );
-  static Uri getProfessionals(QueryParams params) => _mainUri(
-        path: "profissionals",
-        queryParameters: params,
-      );
-  static Uri getAvailableProfessionals(int id, QueryParams params) => _mainUri(
-        path: "profissionals/available/$id",
-        queryParameters: params,
-      );
+    path: "appointments/get-available-shifts/$id",
+    queryParameters: params,
+  );
+  static Uri getProfessionals(QueryParams params) =>
+      _mainUri(path: "profissionals", queryParameters: params);
+  static Uri getAvailableProfessionals(int id, QueryParams params) =>
+      _mainUri(path: "profissionals/available/$id", queryParameters: params);
 
-  static Uri cancelAppointment(int id) => _mainUri(
-        path: "appointments/change-status/$id",
-      );
-  static Uri showAppointment(int id) => _mainUri(
-        path: "appointments/$id",
-      );
+  static Uri cancelAppointment(int id) =>
+      _mainUri(path: "appointments/change-status/$id");
+  static Uri showAppointment(int id) => _mainUri(path: "appointments/$id");
 
-  static Uri getAddress(QueryParams params) => _mainUri(
-        path: "addresses",
-        queryParameters: params,
-      );
+  static Uri getAddress(QueryParams params) =>
+      _mainUri(path: "addresses", queryParameters: params);
 
   static Uri addAddress() => _mainUri(path: "addresses");
 
@@ -145,10 +127,8 @@ class ApiVariables {
 
   static Uri toggleFavorite() => _mainUri(path: "favorites");
 
-  static Uri getFavorite(QueryParams params) => _mainUri(
-        path: "favorites",
-        queryParameters: params,
-      );
+  static Uri getFavorite(QueryParams params) =>
+      _mainUri(path: "favorites", queryParameters: params);
 
   static Uri chechOutCart() => _mainUri(path: "orders/checkout");
 
@@ -156,18 +136,14 @@ class ApiVariables {
 
   static Uri showOrder(int id) => _mainUri(path: "order/$id");
 
-  static Uri getOrders(QueryParams params) => _mainUri(
-        path: "order",
-        queryParameters: params,
-      );
+  static Uri getOrders(QueryParams params) =>
+      _mainUri(path: "order", queryParameters: params);
 
   static Uri changeOrderStatus(int id) =>
       _mainUri(path: "orders/change-status/$id");
 
-  static Uri getPage(QueryParams params) => _mainUri(
-        path: "pages",
-        queryParameters: params,
-      );
+  static Uri getPage(QueryParams params) =>
+      _mainUri(path: "pages", queryParameters: params);
 
   static Uri homeCount() => _mainUri(path: "home-page");
 
@@ -175,15 +151,11 @@ class ApiVariables {
 
   static Uri getPoint() => _mainUri(path: "loyalty-points");
 
-  static Uri getRangePrice(QueryParams params) => _mainUri(
-        path: "search/get-price-range",
-        queryParameters: params,
-      );
+  static Uri getRangePrice(QueryParams params) =>
+      _mainUri(path: "search/get-price-range", queryParameters: params);
 
-  static Uri search(QueryParams params) => _mainUri(
-        path: "search",
-        queryParameters: params,
-      );
+  static Uri search(QueryParams params) =>
+      _mainUri(path: "search", queryParameters: params);
 
   static Uri getUserToGift() => _mainUri(path: "gifts/user");
 
