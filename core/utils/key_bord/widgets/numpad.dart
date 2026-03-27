@@ -3,7 +3,8 @@ import 'package:app_name/core/utils/key_bord/widgets/num_botton.dart';
 import 'package:app_name/core/utils/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
- 
+import 'package:hooks_riverpod/legacy.dart';
+
 class NumPad extends ConsumerStatefulWidget {
   const NumPad({
     super.key,

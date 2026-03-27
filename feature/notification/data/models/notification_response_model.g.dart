@@ -15,7 +15,7 @@ _NotificationResponseModel _$NotificationResponseModelFromJson(
       meta: json['meta'] == null
           ? null
           : Meta.fromJson(json['meta'] as Map<String, dynamic>),
-      data: (json['data'] as List<dynamic>?)
+      data: (json['products'] as List<dynamic>?)
           ?.map((e) => NotificationItem.fromJson(e as Map<String, dynamic>))
           .toList(),
       errors: json['errors'],
@@ -28,17 +28,18 @@ Map<String, dynamic> _$NotificationResponseModelToJson(
       'code': instance.code,
       'message': const DynamicToStringConverter().toJson(instance.message),
       'meta': instance.meta,
-      'data': instance.data,
+      'products': instance.data,
       'errors': instance.errors,
     };
 
 _NotificationItem _$NotificationItemFromJson(Map<String, dynamic> json) =>
     _NotificationItem(
-      id: json['id'] as String?,
+      id: (json['id'] as num?)?.toInt(),
       title: json['title'] as String?,
       body: json['body'] as String?,
       type: json['type'] as String?,
       data: json['data'],
+      isFavorite: json['isFavorite'] as bool?,
       isRead: json['isRead'] as bool?,
       readAt: json['readAt'],
       createdAt: json['createdAt'] as String?,
@@ -51,6 +52,7 @@ Map<String, dynamic> _$NotificationItemToJson(_NotificationItem instance) =>
       'body': instance.body,
       'type': instance.type,
       'data': instance.data,
+      'isFavorite': instance.isFavorite,
       'isRead': instance.isRead,
       'readAt': instance.readAt,
       'createdAt': instance.createdAt,

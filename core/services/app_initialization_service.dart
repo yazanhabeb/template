@@ -7,55 +7,68 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_storage/get_storage.dart';
 
- import '../config/app_config.dart';
-import '../observers/app_provider_observer.dart';
-import '../debug/debug_helper.dart';
-
+import '../config/app_config.dart';
+ 
 /// Service responsible for initializing the application
 class AppInitializationService {
   /// Initialize all app services and configurations
   static Future<void> initializeApp() async {
-     WidgetsFlutterBinding.ensureInitialized();
+    WidgetsFlutterBinding.ensureInitialized();
 
-    // Run debug checks in development
-    if (kDebugMode) {
-      print('🚀 Initializing   App...');
-      DebugHelper.runAllChecks();
-    }
-
-    // Load environment configuration with error handling
+    // ✅ Load ENV safely
     try {
-      await dotenv.load(fileName: ".env");
-      if (kDebugMode) print('✅ Environment configuration loaded successfully');
+      await dotenv.load(fileName: "assets/env/.env");
+
+      if (!dotenv.isInitialized) {
+        throw Exception("ENV not initialized");
+      }
+
+      if (kDebugMode) {
+        debugPrint('✅ Environment configuration loaded successfully');
+      }
     } catch (e) {
       if (kDebugMode) {
-        print('⚠️  Warning: .env file not found, using default values: $e');
-        print('   Make sure .env file exists and is included in pubspec.yaml assets');
+        debugPrint('⚠️ .env not found, fallback to defaults');
+        debugPrint('Error: $e');
       }
-      // Continue with default values from AppConfig
+
+      /// 🔥 في production يفضل ترمي Exception
+      /// throw Exception("ENV file is required");
+    }
+     
+    // ✅ Localization
+    await EasyLocalization.ensureInitialized();
+    if (kDebugMode) {
+      debugPrint('✅ Localization initialized successfully');
     }
 
-    // Initialize localization
-    await EasyLocalization.ensureInitialized();
-    if (kDebugMode) print('✅ Localization initialized successfully');
-
-    // Configure system UI
+    // ✅ System UI
     _configureSystemUI();
-    if (kDebugMode) print('✅ System UI configured successfully');
+    if (kDebugMode) {
+      debugPrint('✅ System UI configured successfully');
+    }
 
-    // Initialize storage
+    // ✅ Storage
     await GetStorage.init();
-    if (kDebugMode) print('✅ Storage initialized successfully');
+    if (kDebugMode) {
+      debugPrint('✅ Storage initialized successfully');
+    }
 
-    // Initialize Firebase if enabled
+    // ✅ Firebase (optional)
     if (AppConfig.enableFirebase) {
       await _initializeFirebase();
-      if (kDebugMode) print('✅ Firebase initialized successfully');
+      if (kDebugMode) {
+        debugPrint('✅ Firebase initialized successfully');
+      }
     } else {
-      if (kDebugMode) print('⏭️  Firebase initialization skipped (disabled in config)');
+      if (kDebugMode) {
+        debugPrint('⏭️ Firebase skipped (disabled)');
+      }
     }
 
-    if (kDebugMode) print('🎉 App initialization completed successfully!\n');
+    if (kDebugMode) {
+      debugPrint('🎉 App initialization completed!\n');
+    }
   }
 
   /// Configure system UI overlay style
@@ -73,15 +86,11 @@ class AppInitializationService {
   /// Initialize Firebase services
   static Future<void> _initializeFirebase() async {
     try {
-      // TODO: Uncomment when Firebase is properly configured
-      // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-      // FirebaseMessaging.onBackgroundMessage(appFirebaseMessagingBackgroundHandler);
-      // await startFCM();
+      // TODO: enable when ready
+      // await Firebase.initializeApp();
     } catch (e) {
-      if (AppConfig.enableLogging) {
-        if (kDebugMode) {
-          print('Firebase initialization failed: $e');
-        }
+      if (AppConfig.enableLogging && kDebugMode) {
+        debugPrint('❌ Firebase init failed: $e');
       }
     }
   }
@@ -90,7 +99,6 @@ class AppInitializationService {
   static ProviderContainer createProviderContainer() {
     final observers = <ProviderObserver>[];
 
-    // Add provider observer for development builds
     if (AppConfig.isDevelopment) {
       observers.add(AppProviderObserver());
     }
@@ -98,15 +106,105 @@ class AppInitializationService {
     return ProviderContainer(observers: observers);
   }
 
-  /// Get supported locales for the app
+  /// Supported locales
   static List<Locale> get supportedLocales => const [
         Locale('en'),
         Locale('ar'),
       ];
 
-  /// Get fallback locale
+  /// Fallback locale
   static Locale get fallbackLocale => const Locale('en');
 
-  /// Get translations path
+  /// Translations path
   static String get translationsPath => 'assets/translations';
+}
+
+/// 🔥 Clean + Modern Riverpod Observer (NO DUPLICATION)
+base class AppProviderObserver extends ProviderObserver {
+  static const _ignoredProviders = {
+    'LoggerProvider',
+  };
+
+  @override
+  void didAddProvider(ProviderObserverContext context, Object? value) {
+    if (!kDebugMode) return;
+
+    final name = context.provider.name ?? context.provider.runtimeType;
+
+    if (_ignoredProviders.contains(name)) return;
+
+    debugPrint('''
+{
+  "📦 Provider Added": "$name",
+  "🟢 Initial Value": "$value"
+}
+''');
+  }
+
+  @override
+  void didUpdateProvider(
+    ProviderObserverContext context,
+    Object? previousValue,
+    Object? newValue,
+  ) {
+    if (!kDebugMode) return;
+
+    final name = context.provider.name ?? context.provider.runtimeType;
+
+    if (_ignoredProviders.contains(name)) return;
+
+    debugPrint('🔄 Provider Updated: [$name]');
+
+    if (newValue is AsyncValue) {
+      _logAsyncValue(newValue);
+    } else {
+      debugPrint('   ⬅️ From: $previousValue');
+      debugPrint('   ➡️ To:   $newValue');
+    }
+
+    debugPrint('------------------------------------------------------------');
+  }
+
+  @override
+  void didDisposeProvider(ProviderObserverContext context) {
+    if (!kDebugMode) return;
+
+    final name = context.provider.name ?? context.provider.runtimeType;
+
+    if (_ignoredProviders.contains(name)) return;
+
+    debugPrint('🗑️ Provider Disposed: $name');
+  }
+
+  @override
+  void providerDidFail(
+    ProviderObserverContext context,
+    Object error,
+    StackTrace stackTrace,
+  ) {
+    if (!kDebugMode) return;
+
+    final name = context.provider.name ?? context.provider.runtimeType;
+
+    debugPrint('❌ Provider Failed: $name');
+    debugPrint('🚨 Error: $error');
+
+    /// clickable stacktrace
+    debugPrint('📍 StackTrace:');
+    debugPrint(stackTrace.toString());
+
+    debugPrint('------------------------------------------------------------');
+  }
+
+  /// Handle AsyncValue nicely
+  void _logAsyncValue(AsyncValue value) {
+    value.when(
+      data: (data) => debugPrint('   ✅ Data: $data'),
+      error: (e, s) {
+        debugPrint('   ❌ Error: $e');
+        debugPrint('   🔗 Source: ${s.toString().split('\n').first}');
+      },
+      loading: () => debugPrint('   ⏳ Loading...'),
+    );
+  }
 }

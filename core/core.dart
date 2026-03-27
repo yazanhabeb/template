@@ -21,8 +21,7 @@ export 'services/app_initialization_service.dart';
 
 // Providers
 export 'providers/app_providers.dart';
-export 'providers/optimized_providers.dart';
-
+ 
 // Mixins
 export 'mixins/keyboard_mixin.dart';
 
@@ -48,5 +47,4 @@ export 'utils/funtions.dart';
 export 'extensions/extensions.dart';
 
 // Debug (only in development)
-export 'debug/debug_helper.dart';
-export 'debug/performance_dashboard.dart';
+ export 'debug/performance_dashboard.dart';

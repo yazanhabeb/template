@@ -4,6 +4,8 @@ import 'package:app_name/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/legacy.dart';
 
 class PrimaryButton extends ConsumerWidget {
   final VoidCallback? onPressed;
@@ -30,7 +32,7 @@ class PrimaryButton extends ConsumerWidget {
             "Either child or text must be provided");
 
   @override
-  Widget build(BuildContext context,WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Padding(
       padding: padding ?? EdgeInsets.symmetric(horizontal: 20.w),
       child: SizedBox(

@@ -2,6 +2,7 @@
 //
 //     final authResponseModel = authResponseModelFromJson(jsonString);
 
+import 'package:app_name/core/models/core_models/general_response_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'dart:convert';
 
@@ -24,7 +25,10 @@ String authResponseModelToJson(AuthResponseModel data) =>
     json.encode(data.toJson());
 
 @freezed
-abstract class AuthResponseModel with _$AuthResponseModel {
+abstract class AuthResponseModel extends GeneralResponseModel with _$AuthResponseModel {
+  
+    const AuthResponseModel._();
+
   const factory AuthResponseModel({
     @JsonKey(name: "success") bool? success,
     @JsonKey(name: "code") int? code,

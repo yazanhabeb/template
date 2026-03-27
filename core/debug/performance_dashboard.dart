@@ -6,6 +6,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import '../utils/performance_utils.dart';
 import '../network/optimized_dio_client.dart';
 import '../repositories/base_repository.dart';

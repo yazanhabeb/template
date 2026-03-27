@@ -3,8 +3,7 @@ import 'package:app_name/core/theme/app_colors.dart';
 import 'package:app_name/core/theme/app_decoration.dart';
 import 'package:app_name/core/theme/app_text_styles.dart';
 import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
-import 'package:app_name/feature/events/create_event/presention/widgets/item_ctreate_event_widget.dart';
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 
 class BottomWithSwitch extends StatelessWidget {
   final String title;
@@ -54,10 +53,10 @@ class BottomWithSwitch extends StatelessWidget {
                 ),
 
                 // زر التبديل (Switch)
-                CustomSwitcer(
+                /*CustomSwitcer(
                   val: switchValue,
                   onTap: onTap ?? () => onSwitchChanged(!switchValue),
-                )
+                )*/
               ],
             ),
           ),

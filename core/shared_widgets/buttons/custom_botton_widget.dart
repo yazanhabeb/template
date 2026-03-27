@@ -1,8 +1,7 @@
 import 'package:app_name/core/theme/app_colors.dart';
 import 'package:app_name/core/theme/app_text_styles.dart';
 import 'package:app_name/core/extensions/extensions.dart';
-import 'package:app_name/core/models/generic_data.dart';
-import 'package:app_name/core/shared_widgets/other_widgets/image.dart';
+ import 'package:app_name/core/shared_widgets/other_widgets/image.dart';
 import 'package:app_name/core/shared_widgets/other_widgets/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
@@ -26,15 +25,13 @@ class CustomBottonWidget extends StatelessWidget {
   final bool loading;
   final bool enable;
  
-  final IconModel? icon;
-  final EdgeInsetsGeometry? padding;
+   final EdgeInsetsGeometry? padding;
   const CustomBottonWidget(
       {super.key,
       this.onPressed,
       this.enable = true,
       this.gradient,
-      this.icon,
-      this.loading = false,
+       this.loading = false,
       this.colorbutton,
       this.radios,
       this.elevation,
@@ -94,22 +91,7 @@ class CustomBottonWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Visibility(
-                    visible: icon != null,
-                    child: Row(
-                      children: [
-                        AppImage(
-                          path: icon?.fileName?.getFullUrl() ?? '',
-                          width: 20.w,
-                          fit: BoxFit.contain,
-                          height: 25.w,
-                        ),
-                        SizedBox(
-                          width: 10.w,
-                        )
-                      ],
-                    ),
-                  ),
+                  
                   child ??
                       Text(titlebtn ?? "",
                           style: AppTextStyles.s14w600

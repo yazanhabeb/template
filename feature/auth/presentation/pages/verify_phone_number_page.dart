@@ -1,192 +1,146 @@
-import 'package:app_name/core/shared_widgets/appar/app_bar_widget.dart';
-import 'package:app_name/core/shared_widgets/my_widgets/pin_code/pin_code_widget.dart';
-import 'package:app_name/core/theme/app_decoration.dart';
-import 'package:app_name/core/theme/app_text_styles.dart';
-import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
-import 'package:app_name/core/widgets/countdown.dart';
-
-import 'package:app_name/core/widgets/number_key_board.dart';
-import 'package:app_name/core/widgets/primary_button.dart';
-import 'package:app_name/core/widgets/statusbar_widget.dart';
-import 'package:app_name/feature/auth/presentation/providers/biome_login_provider.dart';
-import 'package:app_name/resource/app_text_constant.dart';
-import 'package:app_name/route/app_router.dart';
+import 'package:app_name/core/models/core_models/general_request_model.dart';
+import 'package:app_name/core/models/core_models/general_response_model.dart';
+import 'package:app_name/core/providers/request_model.dart';
+import 'package:app_name/core/providers/response_model.dart';
+import 'package:app_name/feature/auth/data/models/verify_code_request.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../data/models/auth_response_model.dart';
-import '../../../../core/data_state_model.dart';
-import '../providers/verify_otp_provider.dart';
-import '../providers/login_provider.dart';
+import 'package:otp_timer_button/otp_timer_button.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 
-class VerifyPhoneNumberPage extends ConsumerStatefulWidget {
-  final AuthResponseModel model;
-  const VerifyPhoneNumberPage({super.key, required this.model});
-
-  @override
-  ConsumerState<VerifyPhoneNumberPage> createState() =>
-      _VerifyPhoneNumberPageState();
-}
-
-class _VerifyPhoneNumberPageState extends ConsumerState<VerifyPhoneNumberPage> {
-  late TextEditingController _pinController;
-
-  @override
-  void initState() {
-    super.initState();
-    _pinController = TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    _pinController.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    if (_pinController.text.length == 6) {
-      ref.read(verifyOtpProvider.notifier).submit(
-            identifier: widget.model.data?.user?.phone ??
-                widget.model.data?.user?.email,
-            code: _pinController.text,
-          );
-    }
-  }
+class VerifyPhoneNumberPage<Response extends GeneralResponseModel>
+    extends StatelessWidget {
+  VerifyPhoneNumberPage(
+      {super.key,
+      required this.title,
+      required this.onSuccess,
+      required this.phoneNumber,
+      this.fromResetPassword = false,
+      required this.countryCode,
+      required this.apiRequest,
+      this.onCompleted,
+      required this.onRequest});
+  final String title;
+  final String phoneNumber;
+  final String countryCode;
+  final bool fromResetPassword;
+  final Function(Response response)? onSuccess;
+  final VerifyCodeRequest verifyCodeRequest = VerifyCodeRequest();
+  final formKey = GlobalKey<FormState>();
+  final Function(
+      {GeneralRequestModel? data,
+      GeneralRequestModel? queryParameters}) apiRequest;
+  final Function(String)? onCompleted;
+  final Function(GeneralAsyncNotifier cubit, String? code) onRequest;
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(biometricLoginProvider, (previous, next) {
-      if (next.isSuccess) {
-        context.go(AppRoutes.completeAccount);
-      }
-    });
-
-    ref.listen<DataStateModel<AuthResponseModel>>(verifyOtpProvider,
-        (previous, next) {
-      if (next.isSuccess) {
-        if (widget.model.data!.exist! ) {
-          context.go(AppRoutes.nav);
-        } else {
-          ref.read(biometricLoginProvider.notifier).biometricRegister(
-                ref,
-                serverOptions: next.data.data!.registrationOptions!,
-              );
-        }
-      } else if (next.isFailed) {
-        _pinController.clear();
-      }
-    });
-
-    return StatusbarWidget(
-      child: Scaffold(
-        backgroundColor: AppColors.bgDark,
-        appBar: AppBarTemplate.withBackWidget(context),
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  // padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Gap(20.h),
-
-                      /// ---------- Title ----------
-                      Text(
-                        widget.model.data?.user?.phone != null
-                            ? AppTextConstant.verifyyourphonenumber
-                            : 'Verify Your Email',
-                        style: AppTextStyles.s24w600
-                            .copyWith(color: AppColors.white),
-                      ),
-                      Gap(8.h),
-
-                      Text(
-                        AppTextConstant.entercode,
-                        style: AppTextStyles.s12w400.copyWith(
-                          color: AppColors.white70,
+    return Scaffold(
+      body: Form(
+        key: formKey,
+        child: Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            Column(
+              children: [],
+            ),
+            SafeArea(
+              child: SingleChildScrollView(
+                child: Container(
+                  decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(35),
+                  )),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const SizedBox(
+                          height: 24,
                         ),
-                      ),
-
-                      Gap(20.h),
-
-                      /// ----------- pin Code -----------
-                      PinCodeWidget(
-                        controller: _pinController,
-                        length: 6,
-                        onChanged: (value) {},
-                      ),
-
-                      Gap(20.h),
-
-                      /// --------- continue Button ---------
-                      Consumer(
-                        builder: (_, WidgetRef ref, __) {
-                          return PrimaryButton(
-                            isLoading: ref.watch(
-                                  verifyOtpProvider
-                                      .select((value) => value.isLoading),
-                                ) ||
-                                ref.watch(
-                                  biometricLoginProvider
-                                      .select((value) => value.isLoading),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(
+                              height: 8,
+                            ),
+                            const SizedBox(
+                              height: 32,
+                            ),
+                            RequestModel(
+                              onSuccess: onSuccess,
+                              requestCallBack: ({data, queryParameters}) =>
+                                  apiRequest(
+                                      data: data,
+                                      queryParameters: queryParameters),
+                              builder: (cubit) => MaterialPinFormField(
+                                validator: (val) {
+                                  if (val == null || val.isEmpty) {
+                                    return 'Please Enter The Code'.tr();
+                                  }
+                                  if (val.length > 6) {
+                                    return 'Please Enter The Code'.tr();
+                                  }
+                                  return null;
+                                },
+                                onCompleted: (val) {
+                                  verifyCodeRequest.code = val;
+                                  verifyCodeRequest.phone = phoneNumber;
+                                  verifyCodeRequest.countryCode = countryCode;
+                                  if (onCompleted != null) onCompleted!(val);
+                                  onRequest(cubit, val);
+                                },
+                                length: 6,
+                                autoFocus: true,
+                                onChanged: (String value) {},
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 32,
+                            ),
+                            const SizedBox(
+                              height: 12,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  '${'Didn\'t receive a Code?'.tr()} ',
                                 ),
-                            padding: EdgeInsets.zero,
-                            decoration: MyBoxDecoration.b1.copyWith(
-                                border: Border.all(
-                              color: AppColors.primary,
-                              width: 0,
-                            )),
-                            text: AppTextConstant.containee,
-                            textStyle: AppTextStyles.s16w700
-                                .copyWith(color: AppColors.white),
-                            onPressed: _submit,
-                          );
-                        },
-                      ),
-
-                      /// --------- countdown Button ---------
-
-                      Gap(20.h),
-                      CountdownResendButton(
-                        isLoading: ref.watch(loginProvider).isLoading,
-                        onResend: () {
-                          ref.read(loginProvider.notifier).submit(
-                                identifier: widget.model.data?.user?.phone ??
-                                    widget.model.data?.user?.email,
-                              );
-                        },
-                      ),
-                    ],
+                                OtpTimerButton(
+                                  buttonType: ButtonType.text_button,
+                                  backgroundColor: Colors.white,
+                                  //controller: controller,
+                                  onPressed: () async {
+                                    /*try {
+                                      await AuthRepo.resendOtp(phoneNumber);
+                                      Fluttertoast.showToast(
+                                          msg: 'Code Sent'.tr());
+                                    } catch (e) {
+                                      Fluttertoast.showToast(
+                                          msg: 'Error Sending Code'.tr());
+                                    }*/
+                                  },
+                                  text: Text(
+                                    'Resend Code'.tr(),
+                                  ),
+                                  duration: 60,
+                                ),
+                              ],
+                            ),
+                            SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.48,
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-              //Gap(30.h),
-              Container(
-                margin: EdgeInsets.only(bottom: 20.h),
-                child: NumberKeyBoard(
-                  onDelete: () {
-                    if (_pinController.text.isNotEmpty) {
-                      _pinController.text = _pinController.text
-                          .substring(0, _pinController.text.length - 1);
-                    }
-                  },
-                  onKeyPress: (String value) {
-                    if (_pinController.text.length < 6) {
-                      _pinController.text += value;
-                      if (_pinController.text.length == 6) {
-                        _submit();
-                      }
-                    }
-                  },
-                ),
-              ),
-            ],
-          ),
+            )
+          ],
         ),
       ),
     );

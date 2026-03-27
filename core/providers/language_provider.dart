@@ -1,43 +1,73 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:app_name/core/helper/storage_modul.dart';
+import 'package:hooks_riverpod/legacy.dart';
 
-final languageProvider =
-    StateNotifierProvider<LanguageNotifier, Locale>((ref) {
-  return LanguageNotifier();
-});
-
+/// =============================
+/// 🔹 LANGUAGE NOTIFIER
+/// =============================
 class LanguageNotifier extends StateNotifier<Locale> {
-  LanguageNotifier() : super(const Locale('en')) {
-    _initializeLanguage();
+  final StorageService storage;
+
+  LanguageNotifier(this.storage) : super(const Locale('en')) {
+    _init();
   }
 
-  Future<void> _initializeLanguage() async {
+  static const _key = 'app.language';
+  static const _supported = ['en', 'ar'];
+
+  Future<void> _init() async {
     try {
-      final savedLang =
-          StorageOperationService.instance.getValue('app.language');
-      if (savedLang != null && (savedLang == 'en' || savedLang == 'ar')) {
-        state = Locale(savedLang);
-      } else {
-        state = const Locale('en');
+      final saved = storage.storage.getValue(_key);
+
+      if (saved != null && _supported.contains(saved)) {
+        state = Locale(saved);
+        return;
       }
-    } catch (e) {
+
+      final deviceLang = Platform.localeName.substring(0, 2);
+
+      state = _supported.contains(deviceLang)
+          ? Locale(deviceLang)
+          : const Locale('en');
+    } catch (_) {
       state = const Locale('en');
     }
   }
 
-  Future<void> setLanguage(String languageCode) async {
+  Future<void> setLanguage(String code) async {
+    if (!_supported.contains(code)) return;
+
     try {
-      await StorageOperationService.instance
-          .setValue('app.language', languageCode);
-      final newLocale = Locale(languageCode);
-      state = newLocale;
+      await storage.storage.setValue(_key, code);
+      state = Locale(code);
     } catch (e) {
-      debugPrint('Error changing language: $e');
+      debugPrint('Language change error: $e');
     }
   }
 
-  bool isArabic() => state.languageCode == 'ar';
-  bool isEnglish() => state.languageCode == 'en';
+  bool get isArabic => state.languageCode == 'ar';
+  bool get isEnglish => state.languageCode == 'en';
 }
+
+/// =============================
+/// 🔹 PROVIDERS 🔥
+/// =============================
+final languageProvider =
+    StateNotifierProvider<LanguageNotifier, Locale>((ref) {
+  final storage = ref.watch(storageServiceProvider);
+  return LanguageNotifier(storage);
+});
+
+/// =============================
+/// 🔹 SHORTCUTS (OPTIONAL)
+/// =============================
+
+final isArabicProvider = Provider<bool>((ref) {
+  return ref.watch(languageProvider).languageCode == 'ar';
+});
+
+final isEnglishProvider = Provider<bool>((ref) {
+  return ref.watch(languageProvider).languageCode == 'en';
+});

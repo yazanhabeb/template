@@ -1,5 +1,4 @@
-import 'package:app_name/core/models/generic_data.dart';
-import 'package:easy_localization/easy_localization.dart';
+ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:regexpattern/regexpattern.dart';
 
@@ -75,7 +74,7 @@ class Validator {
     }
   }
 
-  static String? requiredDatumValidate(Datum? value) {
+  static String? requiredDatumValidate(  value) {
     if (value == null) {
       FocusManager.instance.primaryFocus!.unfocus();
       FocusManager.instance.primaryFocus!.requestFocus();

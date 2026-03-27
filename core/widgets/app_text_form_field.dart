@@ -1,6 +1,8 @@
 import 'package:app_name/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/legacy.dart';
 import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
 
 import 'package:gap/gap.dart';
@@ -27,7 +29,7 @@ class AppTextFormField extends ConsumerWidget {
   final String? Function(String?)? onChanged;
   final String hintText;
   final bool obscureText;
-    final TextInputAction? textInputAction;
+  final TextInputAction? textInputAction;
 
   final String stringKey;
   final String? labelText;
@@ -37,7 +39,7 @@ class AppTextFormField extends ConsumerWidget {
   final String? Function(String?)? validator;
   final dynamic prefixIcon;
   final int maxLines;
-    final  ValueChanged<String>? onFieldSubmitted;
+  final ValueChanged<String>? onFieldSubmitted;
   const AppTextFormField({
     this.onChanged,
     super.key,
@@ -51,7 +53,7 @@ class AppTextFormField extends ConsumerWidget {
     this.validator,
     this.labelText,
     this.prefixIcon,
-    this.maxLines=1,
+    this.maxLines = 1,
     this.borderRaduis,
   });
 

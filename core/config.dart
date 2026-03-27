@@ -20,25 +20,25 @@ class Config {
   ///
   static const channelId = String.fromEnvironment(
     'channelId',
-    defaultValue: 'notifi..id',
+    defaultValue: 'notifi.offerme.id',
   );
   static const channelName = String.fromEnvironment(
     'channelName',
-    defaultValue: 'notifi..name',
+    defaultValue: 'notifi.offerme.name',
   );
   static const channelDesc = String.fromEnvironment(
     'channelDesc',
-    defaultValue: 'notifi..channelDesc',
+    defaultValue: 'notifi.offerme.channelDesc',
   );
 
   static const baseUrl = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://..co/api',
+    defaultValue: 'https://offerme.heliumcloud.co/api',
   );
   //https://pear.heliumcloud.co
    static const host = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://..co/images',
+    defaultValue: 'https://offerme.heliumcloud.co/images',
   );
 
   /// The client key for sentry SDK. The DSN tells the SDK where to
@@ -54,6 +54,6 @@ class Config {
   /// ```
   static const sentryDSN = String.fromEnvironment(
     'SENTRY_DSN',
-    defaultValue: 'https://..co/number',
+    defaultValue: 'https://offerme.heliumcloud.co/number',
   );
 }

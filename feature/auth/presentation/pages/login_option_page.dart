@@ -2,14 +2,13 @@ import 'package:app_name/core/theme/app_decoration.dart';
 import 'package:app_name/core/theme/app_text_styles.dart';
 import 'package:app_name/core/theme/app_colors.dart';
 import 'package:app_name/core/widgets/primary_button.dart';
-import 'package:app_name/feature/auth/presentation/providers/biome_login_provider.dart';
-import 'package:app_name/feature/camera/presentation/models/camera_models.dart';
 import 'package:app_name/gen/assets.gen.dart';
 import 'package:app_name/resource/app_text_constant.dart';
 import 'package:app_name/route/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/legacy.dart';
 import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
 
 import 'package:go_router/go_router.dart';
@@ -43,7 +42,9 @@ class LoginOptionPage extends ConsumerWidget {
                     Assets.icons.logoThikra.svg(height: 40.h),
                     InkWell(
                       child: InkWell(
-                        onTap: () {},
+                        onTap: () {
+                            
+                        },
                         child: Text(
                           AppTextConstant.continueasguest,
                           style: AppTextStyles.s12w600.copyWith(
@@ -52,7 +53,7 @@ class LoginOptionPage extends ConsumerWidget {
                         ),
                       ),
                       onTap: () {
-                        context.push(AppRoutes.nav);
+                        context.push(AppRoutes.notification);
                       },
                     ),
                   ],
@@ -76,72 +77,6 @@ class LoginOptionPage extends ConsumerWidget {
 
               Gap(10.h),
 
-              /// ---------------- SUBTITLE ----------------
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Text(
-                  AppTextConstant.planyourevevntwitheasy,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.s14w400.copyWith(
-                    color: AppColors.white70,
-                  ),
-                ),
-              ),
-
-              Gap(30.h),
-
-              /// ---------------- BUTTON: PHONE ----------------
-              PrimaryButton(
-                text: AppTextConstant.continuewithphonenumber,
-                textStyle: AppTextStyles.s14w600.copyWith(
-                  color: AppColors.white,
-                ),
-                decoration: MyBoxDecoration.b1,
-                onPressed: () {
-                  context.push(AppRoutes.loginWithPhone);
-                },
-              ),
-
-              Gap(16.h),
-
-              /// ---------------- BUTTON: APPLE ----------------
-              Consumer(
-                builder: (context, ref, child) {
-                  return PrimaryButton(
-                    decoration: MyBoxDecoration.b2,
-                    isLoading: ref.watch(
-                      biometricLoginProvider.select((value) => value.isLoading),
-                    ),
-                    onPressed: () {
-                      FocusManager.instance.primaryFocus?.unfocus();
-
-                      ref
-                          .read(biometricLoginProvider.notifier)
-                          .biometricLogin(ref, onSuccess: () {
-                        context.go(AppRoutes.nav);
-                      });
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "Login with Biometric",
-                          style: AppTextStyles.s14w600.copyWith(
-                            color: AppColors.white,
-                          ),
-                        ),
-                        Gap(8.w),
-                        Icon(
-                          Icons.fingerprint_rounded,
-                          size: 22.h,
-                          color: Colors.white,
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-
               Gap(20.h),
 
               /// ---------------- OTHER LOGIN OPTIONS ----------------
@@ -157,7 +92,9 @@ class LoginOptionPage extends ConsumerWidget {
                       ),
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.push(AppRoutes.notification);
+                      },
                       child: Text(
                         AppTextConstant.google,
                         style: AppTextStyles.s12w400.copyWith(
@@ -173,7 +110,7 @@ class LoginOptionPage extends ConsumerWidget {
                     ),
                     TextButton(
                       onPressed: () {
-                        context.push(AppRoutes.loginWithEmail);
+                        context.push(AppRoutes.loginWithPhone);
                       },
                       child: Text(
                         AppTextConstant.email,

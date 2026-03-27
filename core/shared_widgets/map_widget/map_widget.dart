@@ -6,7 +6,8 @@ import 'package:app_name/gen/assets.gen.dart';
 import 'package:app_name/core/shared_widgets/text_field/text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
- import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:hooks_riverpod/legacy.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_maps_webapi/geocoding.dart';
 
 final mapLocationProvider = StateProvider.autoDispose<Location?>((ref) {

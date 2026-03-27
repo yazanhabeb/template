@@ -15,7 +15,7 @@
 ///   - `setFail(ResponseFail value)`: Sets the `fail` field of the `NetworkResponse` and returns the updated response.
 library;
 
-import 'package:app_name/core/network/models/base_models.dart';
+import 'package:app_name/core/models/core_models/base_models.dart';
 import 'package:app_name/core/network/typedef.dart';
 
 typedef ResponseSuccess = ({BaseResponseModel response});

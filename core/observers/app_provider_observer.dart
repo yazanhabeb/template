@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:logger/logger.dart';
+import 'package:hooks_riverpod/misc.dart';
+ import 'package:logger/logger.dart';
 
 import '../config/app_config.dart';
-
+/*
 /// Provider observer for development debugging
 class AppProviderObserver extends ProviderObserver {
   final Logger _logger = Logger(
@@ -41,7 +42,7 @@ class AppProviderObserver extends ProviderObserver {
     ProviderContainer container,
   ) {
     if (AppConfig.isDevelopment) {
-      _logger.d('Provider $provider updated from $previousValue to $newValue');
+      _logger.d('Provider $provider updated to $newValue');
     }
   }
 
@@ -52,7 +53,8 @@ class AppProviderObserver extends ProviderObserver {
     StackTrace stackTrace,
     ProviderContainer container,
   ) {
-    _logger.e('Provider $provider failed',
-        error: error, stackTrace: stackTrace);
+    // _logger.e('Provider $provider failed',
+    //   error: error, stackTrace: stackTrace);
   }
 }
+*/

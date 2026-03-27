@@ -1,4 +1,4 @@
-import 'package:app_name/core/network/models/base_models.dart';
+import 'package:app_name/core/models/core_models/base_models.dart';
 import 'package:dartz/dartz.dart';
 
 typedef FromJson<T> = T Function(dynamic body);
@@ -7,7 +7,7 @@ typedef QueryParams = Map<String, dynamic>;
 
 typedef BodyMap = Map<String, dynamic>;
 //Either<Failure, BaseResponseModel<AuthResponse>>
-typedef DataResponse<T> = Future<Either<Failure, BaseResponseModel<T>>>;
+typedef DataResponse<Model> = Future<Either<Failure, BaseResponseModel<Model>>>;
 
 abstract class Failure {
   final String message;
@@ -15,16 +15,19 @@ abstract class Failure {
 
   const Failure({required this.message, this.statusCode = -1});
 
-  @override
   List<Object?> get props => [message, statusCode];
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure({required super.message, super.statusCode});
+  final Map<String, dynamic>? errors;
+
+  const ServerFailure({required super.message, super.statusCode, this.errors});
 }
 
 class UnauthenticatedFailure extends Failure {
-  const UnauthenticatedFailure({required super.message});
+  final Map<String, dynamic> errors;
+
+  const UnauthenticatedFailure({required super.message, required this.errors});
 }
 
 class UserNotAllowedFailure extends Failure {

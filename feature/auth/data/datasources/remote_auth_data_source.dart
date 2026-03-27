@@ -1,13 +1,12 @@
+import 'package:app_name/core/models/core_models/general_request_model.dart';
 import 'package:app_name/core/network/api_variables.dart';
-import 'package:app_name/core/network/extensions/error_handeler.dart';
-import 'package:app_name/core/network/network/api_client.dart';
+import 'package:app_name/core/network/errors/api_handler_mixin.dart';
+ import 'package:app_name/core/network/network/api_client.dart';
 import 'package:app_name/core/network/typedef.dart';
 import 'package:app_name/feature/auth/data/models/auth_response_model.dart';
 import 'package:app_name/feature/auth/data/models/biometric_register_options_model.dart';
 import 'package:app_name/feature/auth/data/models/biometric_login_options_model.dart';
-import 'package:app_name/feature/auth/data/models/biometric_verify_model.dart';
-import 'package:app_name/feature/auth/domain/usecases/login_case.dart';
- 
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
 
@@ -15,18 +14,18 @@ final remoteAuthDataSourceProvider = Provider<RemoteAuthDataSource>((ref) {
   return RemoteAuthDataSource(apiClient: ref.read(apiClientProvider));
 });
 
-class RemoteAuthDataSource with HandlingApiManager {
+class RemoteAuthDataSource with ApiHandlerMixin {
   final ApiClient _apiClient;
 
   RemoteAuthDataSource({required ApiClient apiClient}) : _apiClient = apiClient;
 
-  DataResponse<AuthResponseModel> login(BodyMap body) async {
+  DataResponse<AuthResponseModel> login(GeneralRequestModel? body) async {
     return wrapHandlingApi(
       tryCall: () => _apiClient.post(
         ApiVariables.login(),
-        data: body,
+        data: body?.toJson(),
       ),
-      jsonConvert: authResponseModelFromJson,
+      // jsonConvert: authResponseModelFromJson,
     );
   }
 
@@ -36,17 +35,18 @@ class RemoteAuthDataSource with HandlingApiManager {
         ApiVariables.register(),
         data: formData,
       ),
-      jsonConvert: authResponseModelFromJson,
+      //jsonConvert: authResponseModelFromJson,
     );
   }
 
-  DataResponse<BiometricRegisterOptionsResponse> getBiometricRegisterOptions(BodyMap body) async {
+  DataResponse<BiometricRegisterOptionsResponse> getBiometricRegisterOptions(
+      BodyMap body) async {
     return wrapHandlingApi(
       tryCall: () => _apiClient.post(
         ApiVariables.biometricRegisterOptions(),
         data: body,
       ),
-      jsonConvert: biometricRegisterOptionsFromJson,
+      //  jsonConvert: biometricRegisterOptionsFromJson,
     );
   }
 
@@ -56,17 +56,18 @@ class RemoteAuthDataSource with HandlingApiManager {
         ApiVariables.biometricRegisterVerify(),
         data: body,
       ),
-      jsonConvert: authResponseModelFromJson,
+      // jsonConvert: authResponseModelFromJson,
     );
   }
 
-  DataResponse<BiometricLoginOptionsResponse> getBiometricLoginOptions(BodyMap body) async {
+  DataResponse<BiometricLoginOptionsResponse> getBiometricLoginOptions(
+      BodyMap body) async {
     return wrapHandlingApi(
       tryCall: () => _apiClient.post(
         ApiVariables.biometricLoginOptions(),
         data: body,
       ),
-      jsonConvert: biometricLoginOptionsFromJson,
+      //jsonConvert: biometricLoginOptionsFromJson,
     );
   }
 
@@ -76,7 +77,7 @@ class RemoteAuthDataSource with HandlingApiManager {
         ApiVariables.biometricLoginVerify(),
         data: body,
       ),
-      jsonConvert: authResponseModelFromJson,
+      //  jsonConvert: authResponseModelFromJson,
     );
   }
 
@@ -86,18 +87,7 @@ class RemoteAuthDataSource with HandlingApiManager {
         ApiVariables.verifyOtp(),
         data: body,
       ),
-      jsonConvert: authResponseModelFromJson,
-    );
-  }
-
-  DataResponse<NoResponse> logout() async {
-    return wrapHandlingApi(
-      tryCall: () => _apiClient.post(
-        ApiVariables.logout(),
-      ),
-      jsonConvert: (json) => NoResponse(),
+      //  jsonConvert: authResponseModelFromJson,
     );
   }
 }
-
- 

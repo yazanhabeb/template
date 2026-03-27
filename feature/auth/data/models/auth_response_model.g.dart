@@ -31,7 +31,7 @@ Map<String, dynamic> _$AuthResponseModelToJson(_AuthResponseModel instance) =>
     };
 
 _Data _$DataFromJson(Map<String, dynamic> json) => _Data(
-      user: _userFromJson(json ),
+      user: _userFromJson(json['user']),
       token: json['token'] == null
           ? null
           : Token.fromJson(json['token'] as Map<String, dynamic>),

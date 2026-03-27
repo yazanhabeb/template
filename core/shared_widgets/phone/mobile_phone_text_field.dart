@@ -1,3 +1,4 @@
+import 'package:app_name/core/providers/errors_provider.dart';
 import 'package:app_name/core/theme/app_colors.dart';
 import 'package:app_name/core/theme/app_text_styles.dart';
 import 'package:app_name/gen/assets.gen.dart';
@@ -8,6 +9,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/legacy.dart';
 import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
 import 'package:gap/gap.dart';
 
@@ -57,7 +59,7 @@ class MobilePhoneTextField extends ConsumerWidget {
       ),
       borderRadius: BorderRadius.circular(10.r),
     );
-    var error = "";
+    final error = ref.watch(formErrorsProvider.select((e) => e['phone']));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,6 +76,8 @@ class MobilePhoneTextField extends ConsumerWidget {
           child: IntlPhoneField(
             circulateFlags: false, readOnly: readOnly,
             showCountryFlag: true,
+            // autofillHints: const [AutofillHints.telephoneNumber],
+            keyboardType: TextInputType.phone,
             showDropdownIcon: !showSuffix,
             textAlign: TextAlign.start,
             textInputAction: textInputAction ?? TextInputAction.next,
@@ -81,12 +85,11 @@ class MobilePhoneTextField extends ConsumerWidget {
             dropdownIcon: Icon(Icons.keyboard_arrow_down,
                 size: 20.w, color: const Color(0xffB0AFC6)),
             style: AppTextStyles.s16w700.copyWith(color: AppColors.white),
-            controller: controller,
+            controller: controller, 
             onChanged: (value) {
-              // onChanged?.call(value);
-              // if (ref.read(apiErrorProvider('phone'))?.isNotEmpty ?? false) {
-              //   ref.read(apiErrorProvider('phone').notifier).state = null;
-              // }
+              print('>>>>>>>>>>>>');
+              ref.read(formErrorsProvider.notifier).setField('phone', null);
+              
             },
 
             dropdownTextStyle:
@@ -117,6 +120,7 @@ class MobilePhoneTextField extends ConsumerWidget {
 
             decoration: InputDecoration(
               helperStyle: TextStyle(color: Colors.transparent),
+              errorText: error,
               suffixIcon: showSuffix
                   ? Padding(
                       padding: EdgeInsets.all(0.w),
@@ -161,11 +165,6 @@ class MobilePhoneTextField extends ConsumerWidget {
             initialCountryCode: initialCountryCode,
           ),
         ),
-        if (error?.isNotEmpty ?? false)
-          Text(
-            ' $error ',
-            style: AppTextStyles.s12w600.copyWith(color: Colors.red),
-          ),
       ],
     );
   }

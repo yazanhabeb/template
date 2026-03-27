@@ -23,7 +23,7 @@ mixin _$NotificationResponseModel {
   String? get message;
   @JsonKey(name: "meta")
   Meta? get meta;
-  @JsonKey(name: "data")
+  @JsonKey(name: "products")
   List<NotificationItem>? get data;
   @JsonKey(name: "errors")
   dynamic get errors;
@@ -80,7 +80,7 @@ abstract mixin class $NotificationResponseModelCopyWith<$Res> {
       @JsonKey(name: "code") int? code,
       @DynamicToStringConverter() @JsonKey(name: "message") String? message,
       @JsonKey(name: "meta") Meta? meta,
-      @JsonKey(name: "data") List<NotificationItem>? data,
+      @JsonKey(name: "products") List<NotificationItem>? data,
       @JsonKey(name: "errors") dynamic errors});
 
   $MetaCopyWith<$Res>? get meta;
@@ -249,7 +249,7 @@ extension NotificationResponseModelPatterns on NotificationResponseModel {
             @JsonKey(name: "message")
             String? message,
             @JsonKey(name: "meta") Meta? meta,
-            @JsonKey(name: "data") List<NotificationItem>? data,
+            @JsonKey(name: "products") List<NotificationItem>? data,
             @JsonKey(name: "errors") dynamic errors)?
         $default, {
     required TResult orElse(),
@@ -286,7 +286,7 @@ extension NotificationResponseModelPatterns on NotificationResponseModel {
             @JsonKey(name: "message")
             String? message,
             @JsonKey(name: "meta") Meta? meta,
-            @JsonKey(name: "data") List<NotificationItem>? data,
+            @JsonKey(name: "products") List<NotificationItem>? data,
             @JsonKey(name: "errors") dynamic errors)
         $default,
   ) {
@@ -321,7 +321,7 @@ extension NotificationResponseModelPatterns on NotificationResponseModel {
             @JsonKey(name: "message")
             String? message,
             @JsonKey(name: "meta") Meta? meta,
-            @JsonKey(name: "data") List<NotificationItem>? data,
+            @JsonKey(name: "products") List<NotificationItem>? data,
             @JsonKey(name: "errors") dynamic errors)?
         $default,
   ) {
@@ -338,15 +338,16 @@ extension NotificationResponseModelPatterns on NotificationResponseModel {
 
 /// @nodoc
 @JsonSerializable()
-class _NotificationResponseModel implements NotificationResponseModel {
+class _NotificationResponseModel extends NotificationResponseModel {
   const _NotificationResponseModel(
       {@JsonKey(name: "success") this.success,
       @JsonKey(name: "code") this.code,
       @DynamicToStringConverter() @JsonKey(name: "message") this.message,
       @JsonKey(name: "meta") this.meta,
-      @JsonKey(name: "data") final List<NotificationItem>? data,
+      @JsonKey(name: "products") final List<NotificationItem>? data,
       @JsonKey(name: "errors") this.errors})
-      : _data = data;
+      : _data = data,
+        super._();
   factory _NotificationResponseModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationResponseModelFromJson(json);
 
@@ -365,7 +366,7 @@ class _NotificationResponseModel implements NotificationResponseModel {
   final Meta? meta;
   final List<NotificationItem>? _data;
   @override
-  @JsonKey(name: "data")
+  @JsonKey(name: "products")
   List<NotificationItem>? get data {
     final value = _data;
     if (value == null) return null;
@@ -438,7 +439,7 @@ abstract mixin class _$NotificationResponseModelCopyWith<$Res>
       @JsonKey(name: "code") int? code,
       @DynamicToStringConverter() @JsonKey(name: "message") String? message,
       @JsonKey(name: "meta") Meta? meta,
-      @JsonKey(name: "data") List<NotificationItem>? data,
+      @JsonKey(name: "products") List<NotificationItem>? data,
       @JsonKey(name: "errors") dynamic errors});
 
   @override
@@ -511,7 +512,7 @@ class __$NotificationResponseModelCopyWithImpl<$Res>
 /// @nodoc
 mixin _$NotificationItem {
   @JsonKey(name: "id")
-  String? get id;
+  int? get id;
   @JsonKey(name: "title")
   String? get title;
   @JsonKey(name: "body")
@@ -520,6 +521,8 @@ mixin _$NotificationItem {
   String? get type;
   @JsonKey(name: "data")
   dynamic get data;
+  @JsonKey(name: "isFavorite")
+  bool? get isFavorite;
   @JsonKey(name: "isRead")
   bool? get isRead;
   @JsonKey(name: "readAt")
@@ -548,6 +551,8 @@ mixin _$NotificationItem {
             (identical(other.body, body) || other.body == body) &&
             (identical(other.type, type) || other.type == type) &&
             const DeepCollectionEquality().equals(other.data, data) &&
+            (identical(other.isFavorite, isFavorite) ||
+                other.isFavorite == isFavorite) &&
             (identical(other.isRead, isRead) || other.isRead == isRead) &&
             const DeepCollectionEquality().equals(other.readAt, readAt) &&
             (identical(other.createdAt, createdAt) ||
@@ -563,13 +568,14 @@ mixin _$NotificationItem {
       body,
       type,
       const DeepCollectionEquality().hash(data),
+      isFavorite,
       isRead,
       const DeepCollectionEquality().hash(readAt),
       createdAt);
 
   @override
   String toString() {
-    return 'NotificationItem(id: $id, title: $title, body: $body, type: $type, data: $data, isRead: $isRead, readAt: $readAt, createdAt: $createdAt)';
+    return 'NotificationItem(id: $id, title: $title, body: $body, type: $type, data: $data, isFavorite: $isFavorite, isRead: $isRead, readAt: $readAt, createdAt: $createdAt)';
   }
 }
 
@@ -580,11 +586,12 @@ abstract mixin class $NotificationItemCopyWith<$Res> {
       _$NotificationItemCopyWithImpl;
   @useResult
   $Res call(
-      {@JsonKey(name: "id") String? id,
+      {@JsonKey(name: "id") int? id,
       @JsonKey(name: "title") String? title,
       @JsonKey(name: "body") String? body,
       @JsonKey(name: "type") String? type,
       @JsonKey(name: "data") dynamic data,
+      @JsonKey(name: "isFavorite") bool? isFavorite,
       @JsonKey(name: "isRead") bool? isRead,
       @JsonKey(name: "readAt") dynamic readAt,
       @JsonKey(name: "createdAt") String? createdAt});
@@ -608,6 +615,7 @@ class _$NotificationItemCopyWithImpl<$Res>
     Object? body = freezed,
     Object? type = freezed,
     Object? data = freezed,
+    Object? isFavorite = freezed,
     Object? isRead = freezed,
     Object? readAt = freezed,
     Object? createdAt = freezed,
@@ -616,7 +624,7 @@ class _$NotificationItemCopyWithImpl<$Res>
       id: freezed == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as int?,
       title: freezed == title
           ? _self.title
           : title // ignore: cast_nullable_to_non_nullable
@@ -633,6 +641,10 @@ class _$NotificationItemCopyWithImpl<$Res>
           ? _self.data
           : data // ignore: cast_nullable_to_non_nullable
               as dynamic,
+      isFavorite: freezed == isFavorite
+          ? _self.isFavorite
+          : isFavorite // ignore: cast_nullable_to_non_nullable
+              as bool?,
       isRead: freezed == isRead
           ? _self.isRead
           : isRead // ignore: cast_nullable_to_non_nullable
@@ -743,11 +755,12 @@ extension NotificationItemPatterns on NotificationItem {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(
-            @JsonKey(name: "id") String? id,
+            @JsonKey(name: "id") int? id,
             @JsonKey(name: "title") String? title,
             @JsonKey(name: "body") String? body,
             @JsonKey(name: "type") String? type,
             @JsonKey(name: "data") dynamic data,
+            @JsonKey(name: "isFavorite") bool? isFavorite,
             @JsonKey(name: "isRead") bool? isRead,
             @JsonKey(name: "readAt") dynamic readAt,
             @JsonKey(name: "createdAt") String? createdAt)?
@@ -757,8 +770,16 @@ extension NotificationItemPatterns on NotificationItem {
     final _that = this;
     switch (_that) {
       case _NotificationItem() when $default != null:
-        return $default(_that.id, _that.title, _that.body, _that.type,
-            _that.data, _that.isRead, _that.readAt, _that.createdAt);
+        return $default(
+            _that.id,
+            _that.title,
+            _that.body,
+            _that.type,
+            _that.data,
+            _that.isFavorite,
+            _that.isRead,
+            _that.readAt,
+            _that.createdAt);
       case _:
         return orElse();
     }
@@ -780,11 +801,12 @@ extension NotificationItemPatterns on NotificationItem {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(
-            @JsonKey(name: "id") String? id,
+            @JsonKey(name: "id") int? id,
             @JsonKey(name: "title") String? title,
             @JsonKey(name: "body") String? body,
             @JsonKey(name: "type") String? type,
             @JsonKey(name: "data") dynamic data,
+            @JsonKey(name: "isFavorite") bool? isFavorite,
             @JsonKey(name: "isRead") bool? isRead,
             @JsonKey(name: "readAt") dynamic readAt,
             @JsonKey(name: "createdAt") String? createdAt)
@@ -793,8 +815,16 @@ extension NotificationItemPatterns on NotificationItem {
     final _that = this;
     switch (_that) {
       case _NotificationItem():
-        return $default(_that.id, _that.title, _that.body, _that.type,
-            _that.data, _that.isRead, _that.readAt, _that.createdAt);
+        return $default(
+            _that.id,
+            _that.title,
+            _that.body,
+            _that.type,
+            _that.data,
+            _that.isFavorite,
+            _that.isRead,
+            _that.readAt,
+            _that.createdAt);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -815,11 +845,12 @@ extension NotificationItemPatterns on NotificationItem {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(
-            @JsonKey(name: "id") String? id,
+            @JsonKey(name: "id") int? id,
             @JsonKey(name: "title") String? title,
             @JsonKey(name: "body") String? body,
             @JsonKey(name: "type") String? type,
             @JsonKey(name: "data") dynamic data,
+            @JsonKey(name: "isFavorite") bool? isFavorite,
             @JsonKey(name: "isRead") bool? isRead,
             @JsonKey(name: "readAt") dynamic readAt,
             @JsonKey(name: "createdAt") String? createdAt)?
@@ -828,8 +859,16 @@ extension NotificationItemPatterns on NotificationItem {
     final _that = this;
     switch (_that) {
       case _NotificationItem() when $default != null:
-        return $default(_that.id, _that.title, _that.body, _that.type,
-            _that.data, _that.isRead, _that.readAt, _that.createdAt);
+        return $default(
+            _that.id,
+            _that.title,
+            _that.body,
+            _that.type,
+            _that.data,
+            _that.isFavorite,
+            _that.isRead,
+            _that.readAt,
+            _that.createdAt);
       case _:
         return null;
     }
@@ -838,22 +877,24 @@ extension NotificationItemPatterns on NotificationItem {
 
 /// @nodoc
 @JsonSerializable()
-class _NotificationItem implements NotificationItem {
+class _NotificationItem extends NotificationItem {
   const _NotificationItem(
       {@JsonKey(name: "id") this.id,
       @JsonKey(name: "title") this.title,
       @JsonKey(name: "body") this.body,
       @JsonKey(name: "type") this.type,
       @JsonKey(name: "data") this.data,
+      @JsonKey(name: "isFavorite") this.isFavorite,
       @JsonKey(name: "isRead") this.isRead,
       @JsonKey(name: "readAt") this.readAt,
-      @JsonKey(name: "createdAt") this.createdAt});
+      @JsonKey(name: "createdAt") this.createdAt})
+      : super._();
   factory _NotificationItem.fromJson(Map<String, dynamic> json) =>
       _$NotificationItemFromJson(json);
 
   @override
   @JsonKey(name: "id")
-  final String? id;
+  final int? id;
   @override
   @JsonKey(name: "title")
   final String? title;
@@ -866,6 +907,9 @@ class _NotificationItem implements NotificationItem {
   @override
   @JsonKey(name: "data")
   final dynamic data;
+  @override
+  @JsonKey(name: "isFavorite")
+  final bool? isFavorite;
   @override
   @JsonKey(name: "isRead")
   final bool? isRead;
@@ -901,6 +945,8 @@ class _NotificationItem implements NotificationItem {
             (identical(other.body, body) || other.body == body) &&
             (identical(other.type, type) || other.type == type) &&
             const DeepCollectionEquality().equals(other.data, data) &&
+            (identical(other.isFavorite, isFavorite) ||
+                other.isFavorite == isFavorite) &&
             (identical(other.isRead, isRead) || other.isRead == isRead) &&
             const DeepCollectionEquality().equals(other.readAt, readAt) &&
             (identical(other.createdAt, createdAt) ||
@@ -916,13 +962,14 @@ class _NotificationItem implements NotificationItem {
       body,
       type,
       const DeepCollectionEquality().hash(data),
+      isFavorite,
       isRead,
       const DeepCollectionEquality().hash(readAt),
       createdAt);
 
   @override
   String toString() {
-    return 'NotificationItem(id: $id, title: $title, body: $body, type: $type, data: $data, isRead: $isRead, readAt: $readAt, createdAt: $createdAt)';
+    return 'NotificationItem(id: $id, title: $title, body: $body, type: $type, data: $data, isFavorite: $isFavorite, isRead: $isRead, readAt: $readAt, createdAt: $createdAt)';
   }
 }
 
@@ -935,11 +982,12 @@ abstract mixin class _$NotificationItemCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: "id") String? id,
+      {@JsonKey(name: "id") int? id,
       @JsonKey(name: "title") String? title,
       @JsonKey(name: "body") String? body,
       @JsonKey(name: "type") String? type,
       @JsonKey(name: "data") dynamic data,
+      @JsonKey(name: "isFavorite") bool? isFavorite,
       @JsonKey(name: "isRead") bool? isRead,
       @JsonKey(name: "readAt") dynamic readAt,
       @JsonKey(name: "createdAt") String? createdAt});
@@ -963,6 +1011,7 @@ class __$NotificationItemCopyWithImpl<$Res>
     Object? body = freezed,
     Object? type = freezed,
     Object? data = freezed,
+    Object? isFavorite = freezed,
     Object? isRead = freezed,
     Object? readAt = freezed,
     Object? createdAt = freezed,
@@ -971,7 +1020,7 @@ class __$NotificationItemCopyWithImpl<$Res>
       id: freezed == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as int?,
       title: freezed == title
           ? _self.title
           : title // ignore: cast_nullable_to_non_nullable
@@ -988,6 +1037,10 @@ class __$NotificationItemCopyWithImpl<$Res>
           ? _self.data
           : data // ignore: cast_nullable_to_non_nullable
               as dynamic,
+      isFavorite: freezed == isFavorite
+          ? _self.isFavorite
+          : isFavorite // ignore: cast_nullable_to_non_nullable
+              as bool?,
       isRead: freezed == isRead
           ? _self.isRead
           : isRead // ignore: cast_nullable_to_non_nullable

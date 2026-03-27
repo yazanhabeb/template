@@ -41,6 +41,7 @@ class Status {
 */
 import 'package:app_name/core/widgets/app_text_form_field.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/legacy.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import 'package:device_info_plus/device_info_plus.dart';

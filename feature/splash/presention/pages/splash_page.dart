@@ -1,46 +1,28 @@
-import 'package:app_name/core/theme/app_colors.dart';
-import 'package:app_name/gen/assets.gen.dart';
-import 'package:app_name/core/helper/storage_modul.dart';
-import 'package:app_name/route/app_router.dart';
+import 'package:app_name/core/navigation/route_mapper.dart';
+import 'package:app_name/feature/splash/presention/providers/splash_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:fullscreen_window/fullscreen_window.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:app_name/gen/assets.gen.dart';
+import 'package:app_name/core/theme/app_colors.dart';
+import 'package:app_name/core/utils/extension/smart_ui_scale.dart';
 
-class SplashPage extends ConsumerStatefulWidget {
+class SplashPage extends ConsumerWidget {
   const SplashPage({super.key});
 
   @override
-  createState() => _StartAppPage();
-}
-
-class _StartAppPage extends ConsumerState<SplashPage> {
-  @override
-  void initState() {
-    FullScreenWindow.setFullScreen(true);
-
-    Future.delayed(const Duration(seconds: 4), () {
-      if (mounted) {
-        FullScreenWindow.setFullScreen(false);
-
-        if (StorageOperationService.instance.isAuth()) {
-          context.go(AppRoutes.nav);
-        } else {
-          context.go(AppRoutes.login);
-        }
-      }
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(splashProvider, (prev, next) {
+      next.whenOrNull(
+        data: (destination) {
+          final route = RouteMapper.mapSplash(destination);
+          context.go(route);
+        },
+      );
     });
 
-    super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
       backgroundColor: AppColors.bgDark,
       body: SizedBox.expand(
         child: Stack(

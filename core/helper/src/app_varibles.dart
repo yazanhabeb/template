@@ -1,66 +1,96 @@
-import 'dart:convert';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:app_name/core/helper/storage_modul.dart';
+import 'package:hooks_riverpod/legacy.dart';
 
-import '../helper.dart';
+final authSessionProvider = StateProvider<AuthSession?>((ref) {
+  final storage = ref.watch(storageServiceProvider);
+  return storage.getSession();
+});
 
-class AppVariables {
-  static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+/// =============================
+/// 🔹 NAVIGATOR KEY (مسموح global)
+/// =============================
+final navigatorKeyProvider = Provider<GlobalKey<NavigatorState>>((ref) {
+  return GlobalKey<NavigatorState>();
+});
 
-  static String? get token => StorageOperationService.instance.getAuthToken();
+/// =============================
+/// 🔹 APP VARIABLES SERVICE 🔥
+/// =============================
+class AppVariablesService {
+  final StorageService storage;
 
-  static set token(String? token) =>
-      token == null ? null : StorageOperationService.instance.saveToken(token);
+  AppVariablesService(this.storage);
 
-  static String? get fcmToken =>
-      StorageOperationService.instance.getValue('fcmToken');
+  /// =============================
+  /// 🔹 TOKEN
+  /// =============================
 
-  static set fcmToken(String? fcmToken) => fcmToken == null
-      ? null
-      : StorageOperationService.instance.setValue('fcmToken', fcmToken);
-/*
-  static UserModel? get user {
-    if (!_pref.containsKey(PrefsKeys.userInfo)) return null;
-    return UserModel.fromJson(
-      jsonDecode(_pref.getString(PrefsKeys.userInfo)!),
+  String? get token => storage.getSession()?.accessToken;
+
+  Future<void> setToken(String? token) async {
+    final current = storage.getSession();
+
+    await storage.saveSession(
+      AuthSession(
+        accessToken: token,
+        refreshToken: current?.refreshToken,
+        user: current?.user,
+      ),
     );
   }
 
-  static set user(UserModel? user) {
-    if (user == null) return;
-    _pref.setString(
-      PrefsKeys.userInfo,
-      jsonEncode(user.toJson()),
-    );
+  /// =============================
+  /// 🔹 FCM TOKEN
+  /// =============================
+
+  String? get fcmToken => storage.storage.getValue('fcmToken');
+
+  Future<void> setFcmToken(String? value) async {
+    if (value == null) return;
+    await storage.storage.setValue('fcmToken', value);
   }
 
-  static AddressModel? get address {
-    if (!_pref.containsKey(PrefsKeys.userAddress)) return null;
-    return AddressModel.fromJson(
-      jsonDecode(_pref.getString(PrefsKeys.userAddress)!),
-    );
+  /// =============================
+  /// 🔹 LOCALE
+  /// =============================
+
+  String get locale {
+    final stored = storage.storage.getValue('currentLocale');
+
+    if (stored != null) return stored;
+
+    final deviceLang = Platform.localeName.substring(0, 2);
+
+    const supported = ['en', 'ar'];
+
+    return supported.contains(deviceLang) ? deviceLang : 'en';
   }
 
-  static set address(AddressModel? address) {
-    if (address == null) return;
-    _pref.setString(
-      PrefsKeys.userAddress,
-      jsonEncode(address.toJson()),
-    );
-  }*/
-
-  static String get locale =>
-      StorageOperationService.instance.getValue('currentLocale') ??
-      (!([
-        'en',
-        'ar',
-        // ignore: collection_methods_unrelated_type
-      ].contains(Platform.localeName.substring(0, 2)))
-          ? "en"
-          : Platform.localeName.substring(0, 2));
-
-  static set locale(String locale) =>
-      StorageOperationService.instance.setValue('currentLocale', locale);
+  Future<void> setLocale(String locale) async {
+    await storage.storage.setValue('currentLocale', locale);
+  }
 }
+
+/// =============================
+/// 🔹 PROVIDERS 🔥
+/// =============================
+
+final appVariablesProvider = Provider<AppVariablesService>((ref) {
+  final storage = ref.watch(storageServiceProvider);
+  return AppVariablesService(storage);
+});
+
+/// =============================
+/// 🔹 OPTIONAL: SHORTCUT PROVIDERS
+/// =============================
+
+final tokenProvider = Provider<String?>((ref) {
+  return ref.watch(appVariablesProvider).token;
+});
+
+final localeProvider = Provider<String>((ref) {
+  return ref.watch(appVariablesProvider).locale;
+});

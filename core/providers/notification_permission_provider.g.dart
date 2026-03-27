@@ -6,22 +6,47 @@ part of 'notification_permission_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(NotificationPermission)
+final notificationPermissionProvider = NotificationPermissionProvider._();
+
+final class NotificationPermissionProvider
+    extends $AsyncNotifierProvider<NotificationPermission, bool> {
+  NotificationPermissionProvider._()
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'notificationPermissionProvider',
+          isAutoDispose: true,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$notificationPermissionHash();
+
+  @$internal
+  @override
+  NotificationPermission create() => NotificationPermission();
+}
+
 String _$notificationPermissionHash() =>
     r'287340e844a04e2e2e35f74d987fdee82bb53d03';
 
-/// See also [NotificationPermission].
-@ProviderFor(NotificationPermission)
-final notificationPermissionProvider =
-    AutoDisposeAsyncNotifierProvider<NotificationPermission, bool>.internal(
-  NotificationPermission.new,
-  name: r'notificationPermissionProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$notificationPermissionHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef _$NotificationPermission = AutoDisposeAsyncNotifier<bool>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$NotificationPermission extends $AsyncNotifier<bool> {
+  FutureOr<bool> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
+    final element = ref.element as $ClassProviderElement<
+        AnyNotifier<AsyncValue<bool>, bool>,
+        AsyncValue<bool>,
+        Object?,
+        Object?>;
+    element.handleCreate(ref, build);
+  }
+}

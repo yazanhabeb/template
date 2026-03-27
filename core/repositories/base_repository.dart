@@ -9,8 +9,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import '../network/optimized_dio_client.dart';
 import '../utils/performance_utils.dart';
-import '../models/generic_data.dart';
-
+ 
 /// Result wrapper for repository operations
 sealed class RepositoryResult<T> {
   const RepositoryResult();
@@ -213,14 +212,14 @@ abstract class BaseRepository {
     };
 
     try {
-      final result = await getCachedData<GenericData>(
+      final result = await getCachedData<dynamic>(
         endpoint,
         queryParameters: queryParams,
         cacheDuration: cacheDuration ?? shortCacheDuration,
-        fromJson: (data) => GenericData.fromJson(data),
+        fromJson: (data) =>  data ,
       );
 
-      if (result is RepositorySuccess<GenericData>) {
+      if (result is RepositorySuccess<dynamic>) {
         final items = ListUtils.listOrEmpty<dynamic>(result.data.data);
         final convertedItems = fromJson != null
             ? items.map((item) => fromJson(item)).toList()
@@ -230,7 +229,7 @@ abstract class BaseRepository {
           convertedItems,
           fromCache: result.fromCache,
         );
-      } else if (result is RepositoryError<GenericData>) {
+      } else if (result is RepositoryError<dynamic>) {
         return RepositoryError<List<T>>(
           result.message,
           statusCode: result.statusCode,

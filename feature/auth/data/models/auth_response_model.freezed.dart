@@ -340,14 +340,15 @@ extension AuthResponseModelPatterns on AuthResponseModel {
 
 /// @nodoc
 @JsonSerializable()
-class _AuthResponseModel implements AuthResponseModel {
+class _AuthResponseModel extends AuthResponseModel {
   const _AuthResponseModel(
       {@JsonKey(name: "success") this.success,
       @JsonKey(name: "code") this.code,
       @JsonKey(name: "message") this.message,
       @JsonKey(name: "meta") this.meta,
       @JsonKey(name: "data") this.data,
-      @JsonKey(name: "errors") this.errors});
+      @JsonKey(name: "errors") this.errors})
+      : super._();
   factory _AuthResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AuthResponseModelFromJson(json);
 

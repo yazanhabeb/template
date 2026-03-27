@@ -47,6 +47,10 @@ class AppConfig {
   static String get apiBaseUrl =>
       _getEnv('API_BASE_URL', 'https://api.example.com');
   static int get apiTimeout => _getIntEnv('API_TIMEOUT', 30000);
+  static String get host =>
+      _getEnv('HOST', 'https');
+        static String get scheme =>
+      _getEnv('SCHEME', 'api.example.com');
 
   // Firebase Configuration
   static bool get enableFirebase => _getBoolEnv('ENABLE_FIREBASE', false);

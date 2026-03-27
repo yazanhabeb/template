@@ -1,7 +1,7 @@
- import 'package:app_name/core/models/generic_data.dart';
-import 'package:app_name/core/shared_widgets/other_widgets/loaders.dart';
+ import 'package:app_name/core/shared_widgets/other_widgets/loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/legacy.dart';
 
 final translationsProvider = StateProvider<dynamic>((ref) {
   return;
@@ -9,7 +9,7 @@ final translationsProvider = StateProvider<dynamic>((ref) {
 
 class TranslatorWidget extends StatelessWidget {
   const TranslatorWidget(this.itemBuilder, {super.key});
-  final Widget Function(Translations translation) itemBuilder;
+  final Widget Function(   ) itemBuilder;
   @override
   Widget build(BuildContext context) {
     return Consumer(
@@ -25,7 +25,7 @@ class TranslatorWidget extends StatelessWidget {
           ),
           loading: () => const CustomLoaderWidget(),
           data: (translations) {
-            return itemBuilder.call(translations);
+           // return itemBuilder.call(translations);
           },
         );
       },

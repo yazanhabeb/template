@@ -4,8 +4,7 @@ import 'package:app_name/core/theme/app_colors.dart';
 import 'package:app_name/core/theme/app_text_styles.dart';
 import 'package:app_name/core/extensions/extensions.dart';
 import 'package:app_name/gen/assets.gen.dart';
-import 'package:app_name/core/models/generic_data.dart';
-import 'package:app_name/core/shared_widgets/other_widgets/image.dart';
+ import 'package:app_name/core/shared_widgets/other_widgets/image.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' as ui;
@@ -31,7 +30,7 @@ class AppDropdwonField extends StatefulWidget {
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? contentPadding;
   final bool isEnabled;
-  final String? Function(Datum?)? validator;
+  final String? Function(dynamic?)? validator;
   final TextStyle? textStyle;
   final TextStyle? hintStyle;
   final TextStyle? showTitleTextStyle;
@@ -45,9 +44,9 @@ class AppDropdwonField extends StatefulWidget {
   final TextInputFormatter? inputFormatter;
   final InputBorder? border;
   final double? preWidth;
-  final List<Datum>? data;
-  void Function(Datum)? onChanged;
-  void Function(Datum)? onFieldSubmitted;
+  final List<dynamic>? data;
+  void Function(dynamic)? onChanged;
+  void Function(dynamic)? onFieldSubmitted;
   final Widget? errorWidget;
   final String? errorText;
   bool showTitle;
@@ -56,7 +55,7 @@ class AppDropdwonField extends StatefulWidget {
   final bool showSearchBox;
   final Color? textColor;
 
-  final Datum? selectedItem;
+  final dynamic? selectedItem;
 
   AppDropdwonField(
       {this.controller,
@@ -143,7 +142,7 @@ class _AppTextFieldState extends State<AppDropdwonField> {
   //   super.didUpdateWidget(oldWidget);
   // }
 
-  getOnSubmitted(Datum value) {
+  getOnSubmitted(dynamic value) {
     if (widget.textInputAction == TextInputAction.done) {
       FocusScope.of(context).unfocus();
     } else if (widget.textInputAction == TextInputAction.next) {
@@ -285,7 +284,7 @@ class _AppTextFieldState extends State<AppDropdwonField> {
               height: 5,
             ),
           ],
-          DropdownSearch<Datum>(
+          DropdownSearch<dynamic>(
             selectedItem: widget.selectedItem,
             onSaved: (newValue) => getOnSubmitted(newValue!),
             validator: widget.validator,
@@ -456,7 +455,7 @@ class MultiAppDropdwonField extends StatefulWidget {
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? contentPadding;
   final bool isEnabled;
-  final String? Function(Datum?)? validator;
+  final String? Function(dynamic?)? validator;
   final TextStyle? textStyle;
   final TextStyle? hintStyle;
   final TextStyle? showTitleTextStyle;
@@ -470,9 +469,9 @@ class MultiAppDropdwonField extends StatefulWidget {
   final TextInputFormatter? inputFormatter;
   final InputBorder? border;
   final double? preWidth;
-  final List<Datum>? data;
+  final List<dynamic>? data;
   void Function(List<dynamic>)? onChanged;
-  void Function(List<Datum>)? onFieldSubmitted;
+  void Function(List<dynamic>)? onFieldSubmitted;
   final Widget? errorWidget;
   final String? errorText;
   bool showTitle;
@@ -481,7 +480,7 @@ class MultiAppDropdwonField extends StatefulWidget {
   final Color? borderColor;
   final bool showSearchBox;
 
-  final List<Datum>? selectedItems;
+  final List<dynamic>? selectedItems;
 
   MultiAppDropdwonField(
       {this.controller,
